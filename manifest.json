@@ -1,0 +1,94 @@
+{
+  "manifest_version": 3,
+  "name": "Cotton Candy TA HUD - Pocket Option",
+  "version": "1.1.0",
+  "description": "Heikin Ashi 5-Second Decision Engine with 92%+ probability filter, directional anatomy validation, win/loss tracking with persistence, and 2X loss recovery advisor.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.pocketoption.com/*",
+    "*://*.pocket-option.com/*",
+    "*://*.po.trade/*",
+    "*://*.pocketoption.net/*",
+    "*://*.po.cash/*",
+    "*://*.po2.cash/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.pocketoption.com/*",
+        "*://*.pocket-option.com/*",
+        "*://*.po.trade/*",
+        "*://*.pocketoption.net/*",
+        "*://*.po.cash/*",
+        "*://*.po2.cash/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "injected_interceptor.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "*://*.pocketoption.com/*",
+        "*://*.pocket-option.com/*",
+        "*://*.po.trade/*",
+        "*://*.pocketoption.net/*",
+        "*://*.po.cash/*",
+        "*://*.po2.cash/*",
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "ta_engine.js",
+        "timeframe_buffer.js",
+        "overlay_renderer.js",
+        "hud_ui.js",
+        "content.js"
+      ],
+      "css": [
+        "hud_ui.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "injected_interceptor.js",
+        "ta_engine.js",
+        "timeframe_buffer.js",
+        "overlay_renderer.js",
+        "hud_ui.js",
+        "hud_ui.css",
+        "icons/*"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "action": {
+    "default_title": "Cotton Candy TA HUD",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

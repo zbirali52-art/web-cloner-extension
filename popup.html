@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cotton Candy HUD</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <div class="popup-header">
+      <div class="header-brand">
+        <span class="status-indicator"></span>
+        <span class="brand-title">Cotton Candy TA</span>
+      </div>
+      <span class="badge">v1.1.0</span>
+    </div>
+
+    <div class="card">
+      <div class="card-label">BROKER TARGET</div>
+      <div class="card-title">Pocket Option (pocketoption.com)</div>
+      <div class="status-text">● Heikin Ashi 5s Decision Engine Active</div>
+    </div>
+
+    <div class="features-list">
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>Heikin Ashi Macro Trend + Retracement</span>
+      </div>
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>92%+ Probability Patience Filter</span>
+      </div>
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>Directional Anatomy Filter (R4)</span>
+      </div>
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>5s Pre-Entry Countdown & Auto-Dismiss</span>
+      </div>
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>Win/Loss Tracking + Streak Stats</span>
+      </div>
+      <div class="feature-item">
+        <span class="check-icon">✓</span>
+        <span>2X Loss Recovery Advisor</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 10px;">
+      <div class="card-label">TRADING STATS</div>
+      <div id="popup-stats" style="font-family: monospace; font-size: 11px;"></div>
+      <div style="display: flex; gap: 6px; margin-top: 8px;">
+        <button id="popup-refresh" class="btn-secondary" style="flex: 1;">Refresh</button>
+        <button id="popup-clear-stats" class="btn-secondary" style="flex: 1; color: #F43F5E;">Clear Stats</button>
+      </div>
+    </div>
+
+    <div class="popup-actions">
+      <a href="https://pocketoption.com" target="_blank" class="btn-primary">Launch Pocket Option</a>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
