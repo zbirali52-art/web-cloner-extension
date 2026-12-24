@@ -1812,12 +1812,6 @@
           message: `Watching for exhaustion setup in final seconds...`,
         };
       }
-          elapsedSec,
-          remainingInBar,
-          macroTrend: macro.trend,
-          message: `Watching for exhaustion setup in final seconds...`,
-        };
-      }
 
       return {
         phase: "IDLE",
