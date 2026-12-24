@@ -1,0 +1,37 @@
+# dependencies & virtualenvs
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.next/
+.turbo/
+
+# environment & secrets (never commit real values)
+.env
+.env.*
+!.env.example
+
+# builds, logs, data
+dist/
+build/
+coverage/
+*.log
+logs/
+*.db
+*.sqlite
+*.sqlite3
+
+# extension packaging / keys
+*.crx
+*.pem
+*.key
+
+# os & editor
+.DS_Store
+.idea/
+.vscode/
+*.tmp
